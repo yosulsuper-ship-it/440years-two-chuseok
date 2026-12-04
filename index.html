@@ -516,6 +516,38 @@
   .price .v{font-family:var(--serif);font-weight:400;font-size:20px;letter-spacing:.03em;color:var(--ink)}
   .price .v .won{font-size:13px;color:var(--ink-mute);margin-left:2px}
 
+  /* ---------- library wish-book ---------- */
+  .lib-card{
+    margin:34px 0 0;
+    border:1px solid var(--line);
+    background:rgba(255,255,255,.5);
+    padding:clamp(22px,2.8vw,32px);
+  }
+  .lib-label{
+    font-family:var(--serif);font-size:11px;letter-spacing:.24em;
+    color:var(--ochre-deep);margin:0 0 12px;
+  }
+  .lib-card h3{
+    font-family:var(--serif);font-weight:400;
+    font-size:clamp(17px,2vw,20px);line-height:1.6;
+    letter-spacing:.02em;margin:0 0 12px;color:var(--ink);word-break:keep-all;
+  }
+  .lib-lead{
+    font-size:13.5px;line-height:1.9;color:var(--ink-mute);
+    margin:0 0 18px;word-break:keep-all;
+  }
+  .lib-list{
+    display:grid;grid-template-columns:1fr 1fr;
+    column-gap:clamp(20px,3vw,44px);
+  }
+  .lib-list .info-row{padding:11px 0}
+  .lib-list .info-row dt{flex:0 0 92px}
+  .lib-note{
+    margin:18px 0 0;padding-top:16px;border-top:1px solid var(--line-soft);
+    font-size:12px;line-height:1.8;color:var(--ink-mute);letter-spacing:.01em;
+    word-break:keep-all;
+  }
+
   .foot-bottom{
     margin:40px 0 0;padding-top:24px;border-top:1px solid var(--line);
     display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
@@ -537,6 +569,7 @@
     .toc-list{grid-template-columns:1fr}
     .info-grid{grid-template-columns:1fr}
     .price-band{grid-template-columns:1fr}
+    .lib-list{grid-template-columns:1fr}
   }
   @media (max-width:520px){
     body{font-size:16px}
@@ -572,6 +605,23 @@
   .book-stage{animation-delay:.06s}
   @media (prefers-reduced-motion:reduce){.hero-copy,.book-stage{animation:none}}
 </style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Book",
+  "name": "440년, 두 개의 추석",
+  "alternateName": "붓도령과 딸깍이의 440년 시간여행 · 미암일기와 14대 종부의 일기",
+  "author": { "@type": "Person", "name": "기영희" },
+  "publisher": { "@type": "Organization", "name": "유페이퍼" },
+  "isbn": "979-11-444-5521-4",
+  "bookFormat": "https://schema.org/EBook",
+  "inLanguage": "ko",
+  "numberOfPages": 119,
+  "datePublished": "2026-12-15",
+  "genre": "역사·문화",
+  "offers": { "@type": "Offer", "price": "6900", "priceCurrency": "KRW" }
+}
+</script>
 </head>
 <body>
 
@@ -817,7 +867,7 @@
     <div class="wrap">
       <div class="foot-head">
         <h2>도서 정보</h2>
-        <span class="isbn">ISBN 발급 진행 중</span>
+        <span class="isbn">전자책 979-11-444-5521-4</span>
       </div>
 
       <div class="info-grid">
@@ -825,6 +875,7 @@
           <div class="info-row"><dt>제목</dt><dd>440년, 두 개의 추석</dd></div>
           <div class="info-row"><dt>부제</dt><dd>붓도령과 딸깍이의 440년 시간여행 · 미암일기와 14대 종부의 일기</dd></div>
           <div class="info-row"><dt>지은이</dt><dd>기영희</dd></div>
+          <div class="info-row"><dt>ISBN</dt><dd>979-11-444-5521-4 <span class="soon">전자책</span></dd></div>
           <div class="info-row"><dt>분류</dt><dd>인문·사회 &gt; 역사·문화</dd></div>
           <div class="info-row"><dt>쪽수</dt><dd>119쪽 (전자책) · 118쪽 (종이책)</dd></div>
         </dl>
@@ -846,6 +897,26 @@
           <span class="k">부크크 종이책</span>
           <span class="v">17,000<span class="won">원 예정</span></span>
         </div>
+      </div>
+
+      <div class="lib-card" id="library">
+        <p class="lib-label">도서관 희망도서 신청</p>
+        <h3>도서관에 신청하실 때, 이대로 적어 주세요</h3>
+        <p class="lib-lead">
+          가까운 도서관 홈페이지의 ‘희망도서 신청’에 아래 정보를 그대로 옮겨 적으시면 됩니다.
+        </p>
+        <dl class="lib-list" style="margin:0">
+          <div class="info-row"><dt>도서명</dt><dd>440년, 두 개의 추석</dd></div>
+          <div class="info-row"><dt>지은이</dt><dd>기영희</dd></div>
+          <div class="info-row"><dt>출판·유통</dt><dd>유페이퍼</dd></div>
+          <div class="info-row"><dt>전자책 ISBN</dt><dd>979-11-444-5521-4</dd></div>
+          <div class="info-row"><dt>정가</dt><dd>6,900원 (전자책) · 17,000원 (종이책, 출간 준비 중)</dd></div>
+          <div class="info-row"><dt>분류</dt><dd>인문·사회 &gt; 역사·문화</dd></div>
+        </dl>
+        <p class="lib-note">
+          도서관에 따라 전자책은 희망도서 신청 대상이 아닐 수 있습니다.
+          종이책은 부크크에서 심사 중이며, ISBN이 나오면 이 자리에 함께 적어 두겠습니다.
+        </p>
       </div>
 
       <div class="foot-bottom">
