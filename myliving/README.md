@@ -1,0 +1,32 @@
+# myliving — 상품 소개 페이지
+
+기영희님의 네이버 스마트스토어 **myliving(마이리빙)** 의 대표 상품 두 가지를 소개하고, 스마트스토어(및 추후 쿠팡)로 연결하는 한 페이지 웹사이트입니다.
+
+- 웹 주소: https://yosulsuper-ship-it.github.io/myliving/
+- 스토어: https://smartstore.naver.com/hiliving
+- 생활/건강 카테고리: https://smartstore.naver.com/hiliving/category/50000008
+
+## 소개하는 상품
+
+| 상품 | 가격 | 스마트스토어 |
+|---|---|---|
+| 마마르떼 30 오일스킬렛 | 950,000원 | https://smartstore.naver.com/hiliving/products/12604118710 |
+| 라파 402 VIP 골드 (의료용 레이저 조사기) | 1,540,000원 | https://smartstore.naver.com/hiliving/products/11966613486 |
+
+라파 402 VIP 골드는 식품의약품안전처 허가 3등급 의료기기(제허 04-1227호, 제조사 메디펄스 주식회사)이며,
+사용 목적은 슬관절 퇴행성 관절염(골관절염) 환자의 통증 완화(치료)입니다.
+페이지에는 의료기기 법정 고지 문구를 넣었고, 과장·체험담 문구는 넣지 않았습니다.
+
+## 파일
+
+- `index.html` — 페이지 전체(스타일 포함, 단일 파일)
+- `assets/mamarte-skillet.jpg` — 마마르떼 30 오일스킬렛 제품 사진
+- `assets/rafa-402.jpg` — 라파 402 VIP 골드 제품 사진
+- `assets/og.png` — 카카오톡·SNS 공유 미리보기 이미지 (1200×630)
+- `assets/favicon.svg` — 브라우저 탭 아이콘
+
+## 고칠 때
+
+- **쿠팡 링크 추가**: `index.html` 안의 `쿠팡 상품 링크가 준비되면` 주석을 찾아 주석을 풀고 `href="쿠팡_상품_URL"` 을 실제 링크로 바꿉니다. 상품 카드 두 곳에 같은 형태로 준비되어 있습니다.
+- **가격 변경**: `950,000원` / `1,540,000원` 을 찾아 바꿉니다(카드·상세·구조화 데이터에 모두 있습니다).
+- **스토어 링크 변경**: `smartstore.naver.com/hiliving` 주소를 바꿉니다.
