@@ -2,7 +2,8 @@
 
 기영희님의 네이버 스마트스토어 **myliving(마이리빙)** 의 대표 상품 두 가지를 소개하고, 스마트스토어(및 추후 쿠팡)로 연결하는 한 페이지 웹사이트입니다.
 
-- 웹 주소: https://yosulsuper-ship-it.github.io/myliving/
+- 웹 주소(임시): https://yosulsuper-ship-it.github.io/440years-two-chuseok/myliving/
+  - 전용 저장소 `myliving` 이 만들어지면 https://yosulsuper-ship-it.github.io/myliving/ 로 옮기고 `index.html` 의 og:url·og:image 주소만 바꾸면 됩니다.
 - 스토어: https://smartstore.naver.com/hiliving
 - 생활/건강 카테고리: https://smartstore.naver.com/hiliving/category/50000008
 
