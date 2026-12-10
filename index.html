@@ -31,9 +31,9 @@
     --paper:#FAF6EE;
     --paper-2:#F4EDE0;
     --paper-3:#EFE6D6;
-    --ink:#221F1D;
-    --ink-soft:#4A433C;
-    --ink-mute:#7A6F63;
+    --ink:#1E1B19;
+    --ink-soft:#2B2622;
+    --ink-mute:#3D3630;
     --line:#E0D5C2;
     --line-soft:#EAE1D1;
     --ochre:#B06A3B;
@@ -55,8 +55,8 @@
     background-image:var(--grain);
     color:var(--ink);
     font-family:var(--body);
-    font-size:17px;
-    line-height:1.95;
+    font-size:18px;
+    line-height:1.9;
     letter-spacing:.005em;
     -webkit-font-smoothing:antialiased;
     overflow-x:hidden;
@@ -80,26 +80,26 @@
     height:60px;gap:16px;
   }
   .brand{
-    font-family:var(--serif);font-weight:400;font-size:15px;
-    letter-spacing:.14em;color:var(--ink);white-space:nowrap;
+    font-family:var(--serif);font-weight:400;font-size:16px;
+    letter-spacing:.12em;color:var(--ink);white-space:nowrap;
   }
   .brand b{font-weight:500}
-  .head-nav{display:flex;align-items:center;gap:26px}
+  .head-nav{display:flex;align-items:center;gap:clamp(14px,1.8vw,24px)}
   .head-nav a{
-    font-family:var(--serif);font-size:13.5px;font-weight:400;
-    letter-spacing:.08em;color:var(--ink-mute);
+    font-family:var(--serif);font-size:15px;font-weight:400;
+    letter-spacing:.05em;color:var(--ink-soft);
     transition:color .25s ease;
   }
   .head-nav a:hover{color:var(--ochre-deep)}
   .head-cta{
-    font-family:var(--serif);font-size:13px;letter-spacing:.06em;
-    color:var(--ochre-deep);border:1px solid rgba(176,106,59,.45);
-    padding:7px 14px;border-radius:2px;
+    font-family:var(--serif);font-size:14.5px;letter-spacing:.04em;
+    color:var(--ochre-deep);border:1px solid rgba(176,106,59,.5);
+    padding:8px 15px;border-radius:2px;white-space:nowrap;
   }
   @media (max-width:820px){
     .head-nav{display:none}
     .site-head .wrap{height:54px}
-    .brand{font-size:13.5px;letter-spacing:.1em}
+    .brand{font-size:15px;letter-spacing:.1em}
     .brand .sub{display:none}
   }
 
@@ -127,8 +127,8 @@
 
   .eyebrow{
     display:inline-flex;align-items:center;gap:10px;
-    font-family:var(--serif);font-size:12.5px;font-weight:400;
-    letter-spacing:.24em;color:var(--ochre-deep);
+    font-family:var(--serif);font-size:14px;font-weight:400;
+    letter-spacing:.18em;color:var(--ochre-deep);
     margin:0 0 26px;
   }
   .eyebrow::before{
@@ -150,8 +150,8 @@
   }
   .hero-sub{
     font-family:var(--body);
-    font-size:clamp(14.5px,1.6vw,17px);
-    line-height:2;
+    font-size:clamp(16.5px,1.6vw,18.5px);
+    line-height:1.95;
     color:var(--ink-soft);
     margin:0 0 14px;
     word-break:keep-all;
@@ -159,9 +159,23 @@
   .hero-sub .dot{color:var(--gold);padding:0 .28em}
   .hero-sub .ph{display:inline}
   .hero-desc{
-    font-size:15px;line-height:1.95;color:var(--ink-mute);
-    margin:0 0 34px;max-width:420px;word-break:keep-all;
+    font-size:17px;line-height:1.9;color:var(--ink-soft);
+    margin:0 0 30px;max-width:460px;word-break:keep-all;
   }
+
+  /* 구매 버튼 위 안내 — "눌러서 사러 가기"를 한눈에 */
+  .cta-guide{
+    display:flex;align-items:center;justify-content:center;gap:8px;
+    font-family:var(--serif);font-size:16px;font-weight:500;
+    letter-spacing:.02em;color:var(--ink);line-height:1.4;
+    background:linear-gradient(180deg,rgba(196,161,90,.20),rgba(196,161,90,.10));
+    border:1px solid rgba(176,106,59,.34);
+    border-radius:999px;
+    padding:8px 16px;margin:0 0 10px;
+    word-break:keep-all;text-align:center;
+  }
+  .cta-guide b{font-weight:700;color:var(--ochre-deep)}
+  .cta-guide .hand{font-size:15px;line-height:1}
   .rule-short{
     width:44px;height:1px;background:var(--gold);
     margin:0 0 26px;border:0;
@@ -174,19 +188,31 @@
     display:inline-flex;flex-direction:column;align-items:center;justify-content:center;
     min-width:0;
     text-align:center;
-    padding:17px 14px 15px;
+    padding:16px 12px 14px;
     font-family:var(--serif);
-    font-size:16px;font-weight:600;letter-spacing:.02em;
+    font-size:17px;font-weight:600;letter-spacing:.02em;
     border-radius:3px;
     border:1px solid transparent;
     transition:transform .25s ease, box-shadow .25s ease, background-color .25s ease, color .25s ease, border-color .25s ease;
   }
   .btn .btn-label{display:inline-flex;align-items:center;gap:8px;line-height:1.2;white-space:nowrap}
-  .btn .ico{font-size:18px;line-height:1}
+  .btn .ico{font-size:19px;line-height:1}
   .btn .badge{
-    font-family:var(--body);font-size:12px;font-weight:700;
-    letter-spacing:.02em;opacity:.92;margin-top:7px;white-space:nowrap;
+    font-family:var(--body);font-size:14px;font-weight:700;
+    letter-spacing:.01em;opacity:.94;margin-top:7px;white-space:nowrap;
   }
+  /* 버튼 안 "사러 가기 →" — 누를 수 있는 구매 버튼임을 글자로도 알린다 */
+  .btn .go{
+    display:inline-flex;align-items:center;justify-content:center;gap:6px;
+    margin-top:8px;padding:2px 10px 3px;
+    font-family:var(--serif);font-size:14px;font-weight:700;letter-spacing:.03em;
+    line-height:1.5;white-space:nowrap;
+    border:1px solid currentColor;border-radius:999px;
+    transition:background-color .25s ease, color .25s ease, transform .25s ease;
+  }
+  .btn .go .arw{font-size:14px;line-height:1;transition:transform .25s ease}
+  .btn:hover .go .arw,
+  .btn:focus-visible .go .arw{transform:translateX(3px)}
   .btn-paper{
     background:var(--ink);color:#FBF7F0;
     box-shadow:0 12px 24px -12px rgba(34,31,29,.6);
@@ -236,7 +262,7 @@
     box-shadow:0 14px 24px -16px rgba(34,31,29,.4);
   }
   .cta-note{
-    font-size:13.5px;line-height:1.75;color:var(--ink-soft);
+    font-size:15.5px;line-height:1.8;color:var(--ink-soft);
     margin:16px 0 0;letter-spacing:.01em;word-break:keep-all;
   }
   .cta-note .mark{
@@ -249,7 +275,7 @@
     min-height:44px;margin:10px 0 0;padding:9px 16px;
     border:1px solid rgba(176,106,59,.6);border-radius:999px;
     background:rgba(255,250,244,.92);color:var(--ochre-deep);
-    font-family:var(--serif);font-size:13.5px;line-height:1.4;letter-spacing:.04em;
+    font-family:var(--serif);font-size:15px;line-height:1.4;letter-spacing:.03em;
     text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;
     -webkit-tap-highlight-color:transparent;
     transition:background .25s ease,border-color .25s ease,transform .25s ease;
@@ -308,8 +334,8 @@
   .book:hover{transform:rotateY(-4deg) rotateX(1deg) rotateZ(0deg) translateY(-4px)}
   .book-caption{
     text-align:center;
-    font-family:var(--serif);font-size:11.5px;letter-spacing:.22em;
-    color:var(--ink-mute);margin:26px 0 0;
+    font-family:var(--serif);font-size:14px;letter-spacing:.14em;
+    color:var(--ink-soft);margin:22px 0 0;
   }
   .book-shadow{
     width:clamp(180px,26vw,300px);height:22px;margin:-6px auto 0;
@@ -323,7 +349,7 @@
   .sec-head{margin-bottom:clamp(30px,4vw,48px)}
   .sec-label{
     display:flex;align-items:center;gap:12px;
-    font-family:var(--serif);font-size:12px;letter-spacing:.26em;
+    font-family:var(--serif);font-size:14px;letter-spacing:.2em;
     color:var(--ochre-deep);margin:0 0 18px;
   }
   .sec-label span.num{font-weight:400;opacity:.62;letter-spacing:.14em}
@@ -332,12 +358,12 @@
   }
   .sec-title{
     font-family:var(--serif);font-weight:300;
-    font-size:clamp(25px,3.4vw,36px);line-height:1.5;
+    font-size:clamp(27px,3.4vw,37px);line-height:1.5;
     letter-spacing:.01em;margin:0;word-break:keep-all;color:var(--ink);
   }
   .sec-lead{
-    font-size:clamp(15px,1.7vw,17.5px);line-height:2.05;
-    color:var(--ink-soft);margin:20px 0 0;max-width:720px;word-break:keep-all;
+    font-size:clamp(16.5px,1.7vw,18.5px);line-height:1.95;
+    color:var(--ink-soft);margin:20px 0 0;max-width:760px;word-break:keep-all;
   }
 
   /* ---------- about ---------- */
@@ -352,17 +378,17 @@
   }
   .pull p{
     font-family:var(--serif);font-weight:300;
-    font-size:clamp(16.5px,2.1vw,21px);line-height:1.85;
+    font-size:clamp(18px,2.1vw,22px);line-height:1.85;
     color:var(--ink);margin:0;word-break:keep-all;
     text-wrap:balance;
   }
   .pull p + p{margin-top:6px}
   .pull .lbl{
-    font-family:var(--body);font-size:11.5px;letter-spacing:.2em;
+    font-family:var(--body);font-size:14px;letter-spacing:.16em;
     color:var(--ochre-deep);display:block;margin-bottom:12px;
   }
   .prose p{
-    margin:0 0 22px;font-size:16.5px;line-height:2.05;color:var(--ink-soft);
+    margin:0 0 22px;font-size:18px;line-height:1.95;color:var(--ink-soft);
     word-break:keep-all;
   }
   .prose p:last-child{margin-bottom:0}
@@ -375,12 +401,12 @@
     padding:clamp(22px,2.6vw,30px);
   }
   .sp-label{
-    font-family:var(--serif);font-size:11.5px;letter-spacing:.24em;
+    font-family:var(--serif);font-size:14px;letter-spacing:.18em;
     color:var(--ochre-deep);margin:0 0 20px;
   }
   .sp-note{
     margin:24px 0 0;padding-top:18px;border-top:1px solid var(--line-soft);
-    font-size:12px;line-height:1.8;color:var(--ink-mute);letter-spacing:.01em;
+    font-size:14.5px;line-height:1.8;color:var(--ink-soft);letter-spacing:.01em;
   }
 
   .stats{
@@ -394,20 +420,20 @@
     font-size:clamp(19px,2.4vw,25px);letter-spacing:.04em;color:var(--ink);
   }
   .stat .v{
-    display:block;margin-top:8px;font-size:11.5px;letter-spacing:.16em;
-    color:var(--ink-mute);
+    display:block;margin-top:8px;font-size:14px;letter-spacing:.1em;
+    color:var(--ink-soft);
   }
 
   /* topics chips */
   .topic-band{list-style:none;padding:0;margin:16px 0 0;display:flex;flex-wrap:wrap;gap:8px}
   .topic-band li{
-    font-family:var(--serif);font-size:13px;letter-spacing:.03em;
+    font-family:var(--serif);font-size:15px;letter-spacing:.03em;
     color:var(--ink-soft);
     border:1px solid var(--line);background:rgba(255,255,255,.5);
     padding:8px 14px;border-radius:999px;
   }
   .band-lead{
-    font-size:13px;line-height:1.7;letter-spacing:.02em;color:var(--ink-mute);
+    font-size:15px;line-height:1.7;letter-spacing:.02em;color:var(--ink-soft);
     margin:24px 0 0;
   }
 
@@ -431,11 +457,11 @@
   }
   .point h3{
     font-family:var(--serif);font-weight:400;
-    font-size:clamp(18px,2.05vw,20px);line-height:1.65;
+    font-size:clamp(19px,2.05vw,21px);line-height:1.6;
     margin:0 0 14px;color:var(--ink);word-break:keep-all;
   }
   .point p{
-    margin:0;font-size:14.5px;line-height:1.95;color:var(--ink-mute);
+    margin:0;font-size:17px;line-height:1.9;color:var(--ink-soft);
     word-break:keep-all;
   }
 
@@ -449,12 +475,12 @@
   .toc-list li{
     display:flex;align-items:baseline;gap:10px;
     padding:15px 0;border-bottom:1px dashed var(--line);
-    font-size:15.5px;color:var(--ink-soft);
+    font-size:17px;color:var(--ink-soft);
   }
   .toc-list li .t{flex:1 1 auto;word-break:keep-all;min-width:0}
   .toc-list li .p{
-    flex:0 0 auto;font-family:var(--serif);font-size:12.5px;
-    color:var(--ink-mute);letter-spacing:.06em;
+    flex:0 0 auto;font-family:var(--serif);font-size:15px;
+    color:var(--ink-soft);letter-spacing:.04em;
   }
   .toc-list li.hl .t{color:var(--ink)}
   .toc-list li.hl .p{color:var(--ochre-deep)}
@@ -483,18 +509,18 @@
   .seal{padding:8px}
   .seal .en{
     font-family:var(--serif);
-    font-size:clamp(7px,1.05vw,9px);letter-spacing:.06em;
-    color:var(--ink-mute);white-space:nowrap;
+    font-size:clamp(9px,1.05vw,11px);letter-spacing:.06em;
+    color:var(--ink-soft);white-space:nowrap;
   }
   .author-body .name{
     font-family:var(--serif);font-weight:400;font-size:clamp(21px,2.6vw,26px);
     letter-spacing:.06em;margin:0 0 6px;color:var(--ink);
   }
   .author-body .role{
-    font-size:12px;letter-spacing:.2em;color:var(--ochre-deep);margin:0 0 22px;
+    font-size:14.5px;letter-spacing:.16em;color:var(--ochre-deep);margin:0 0 22px;
   }
   .author-body p{
-    margin:0 0 18px;font-size:16px;line-height:2.05;color:var(--ink-soft);
+    margin:0 0 18px;font-size:18px;line-height:1.95;color:var(--ink-soft);
     word-break:keep-all;max-width:640px;
   }
   .author-body p:last-of-type{margin-bottom:0}
@@ -504,10 +530,10 @@
     list-style:none;
   }
   .works li{
-    font-family:var(--serif);font-size:13.5px;color:var(--ink-soft);
+    font-family:var(--serif);font-size:15.5px;color:var(--ink-soft);
     letter-spacing:.02em;
   }
-  .works li .k{color:var(--ochre-deep);font-size:11px;letter-spacing:.16em;margin-right:8px}
+  .works li .k{color:var(--ochre-deep);font-size:13.5px;letter-spacing:.1em;margin-right:8px}
 
   /* ---------- closing quote ---------- */
   .closing{
@@ -529,7 +555,7 @@
   }
   .closing .q small{
     display:block;margin-top:22px;font-family:var(--body);
-    font-size:12.5px;letter-spacing:.2em;color:rgba(243,236,223,.55);
+    font-size:14.5px;letter-spacing:.16em;color:rgba(243,236,223,.82);
   }
   .closing .orn{
     width:40px;height:1px;background:rgba(196,161,90,.6);margin:0 auto 30px;
@@ -546,26 +572,26 @@
     font-family:var(--serif);font-weight:300;font-size:clamp(21px,2.7vw,28px);
     margin:0;letter-spacing:.02em;color:var(--ink);
   }
-  .foot-head .isbn{font-size:11.5px;letter-spacing:.16em;color:var(--ink-mute)}
+  .foot-head .isbn{font-size:14px;letter-spacing:.12em;color:var(--ink-soft)}
 
   .info-grid{
     display:grid;grid-template-columns:1fr 1fr;
     column-gap:clamp(28px,5vw,64px);
   }
   .info-row{
-    display:flex;gap:16px;padding:13px 0;
+    display:flex;gap:16px;padding:14px 0;
     border-bottom:1px solid rgba(224,213,194,.65);
-    font-size:14.5px;line-height:1.7;
+    font-size:17px;line-height:1.7;
   }
   .info-row dt{
-    flex:0 0 84px;color:var(--ink-mute);font-size:13px;
-    letter-spacing:.06em;
+    flex:0 0 88px;color:var(--ink-soft);font-size:15px;
+    letter-spacing:.04em;
   }
   .info-row dd{margin:0;color:var(--ink);flex:1 1 auto;word-break:keep-all}
   .info-row dd .soon{
-    display:inline-block;font-size:11px;letter-spacing:.1em;white-space:nowrap;
+    display:inline-block;font-size:13.5px;letter-spacing:.06em;white-space:nowrap;
     border:1px solid rgba(176,106,59,.45);color:var(--ochre-deep);
-    padding:1px 7px;border-radius:2px;margin-left:8px;vertical-align:1px;
+    padding:1px 8px;border-radius:2px;margin-left:8px;vertical-align:1px;
   }
   .info-row dd a{
     color:var(--ochre-deep);
@@ -582,12 +608,12 @@
     border:1px solid var(--line);background:rgba(255,255,255,.55);
     padding:20px 22px 18px;display:flex;flex-direction:column;gap:5px;
   }
-  .price .k{font-family:var(--serif);font-size:14px;letter-spacing:.08em;color:var(--ink-soft)}
-  .price .v{font-family:var(--serif);font-weight:400;font-size:21px;letter-spacing:.03em;color:var(--ink)}
-  .price .v .won{font-size:13px;color:var(--ink-mute);margin-left:2px}
+  .price .k{font-family:var(--serif);font-size:15.5px;letter-spacing:.06em;color:var(--ink-soft)}
+  .price .v{font-family:var(--serif);font-weight:400;font-size:22px;letter-spacing:.03em;color:var(--ink)}
+  .price .v .won{font-size:15px;color:var(--ink-soft);margin-left:2px}
   .price .v .sub{
     display:block;font-family:var(--body);font-weight:400;
-    font-size:11.5px;letter-spacing:.01em;color:var(--ochre-deep);margin-top:6px;
+    font-size:14px;letter-spacing:.01em;color:var(--ochre-deep);margin-top:6px;
   }
   .price.pick{border-color:rgba(196,161,90,.75);background:linear-gradient(180deg,#FDF7EC 0%, #FBF1E3 100%)}
 
@@ -602,16 +628,16 @@
   }
   .anchor-alias{display:block;height:0;overflow:hidden;scroll-margin-top:74px}
   .lib-label{
-    font-family:var(--serif);font-size:11px;letter-spacing:.24em;
+    font-family:var(--serif);font-size:14px;letter-spacing:.18em;
     color:var(--ochre-deep);margin:0 0 12px;
   }
   .lib-card h3{
     font-family:var(--serif);font-weight:400;
-    font-size:clamp(17px,2vw,20px);line-height:1.6;
+    font-size:clamp(19px,2vw,21px);line-height:1.6;
     letter-spacing:.02em;margin:0 0 12px;color:var(--ink);word-break:keep-all;
   }
   .lib-lead{
-    font-size:13.5px;line-height:1.9;color:var(--ink-mute);
+    font-size:16px;line-height:1.85;color:var(--ink-soft);
     margin:0 0 18px;word-break:keep-all;
   }
   .lib-list{
@@ -622,14 +648,105 @@
   .lib-list .info-row dt{flex:0 0 92px}
   .lib-note{
     margin:18px 0 0;padding-top:16px;border-top:1px solid var(--line-soft);
-    font-size:12px;line-height:1.8;color:var(--ink-mute);letter-spacing:.01em;
+    font-size:14.5px;line-height:1.8;color:var(--ink-soft);letter-spacing:.01em;
     word-break:keep-all;
   }
 
   .foot-bottom{
     margin:40px 0 0;padding-top:24px;border-top:1px solid var(--line);
     display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
-    font-size:12px;letter-spacing:.06em;color:var(--ink-mute);
+    font-size:14px;letter-spacing:.06em;color:var(--ink-soft);
+  }
+
+  /* ---------- preview (책 속 미리보기) ---------- */
+  .preview{background:linear-gradient(180deg,#FBF7F0 0%, #F7EFE1 100%)}
+  .pv-grid{
+    display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+    gap:clamp(16px,2.2vw,28px);
+    margin:clamp(8px,2vw,18px) 0 0;
+  }
+  .pv-card{margin:0;min-width:0}
+  .pv-open{
+    display:block;position:relative;width:100%;margin:0;padding:0;
+    border:0;background:none;cursor:zoom-in;
+    -webkit-tap-highlight-color:transparent;
+    border-radius:2px;
+  }
+  .pv-open img{
+    display:block;width:100%;height:auto;
+    border-radius:2px;background:#fff;
+    box-shadow:
+      0 1px 2px rgba(34,31,29,.14),
+      0 18px 34px -18px rgba(34,31,29,.55),
+      0 34px 54px -34px rgba(34,31,29,.45);
+    transition:transform .35s cubic-bezier(.2,.7,.2,1), box-shadow .35s ease;
+  }
+  /* 종이책 페이지 느낌 — 제본 쪽 그림자 */
+  .pv-open::after{
+    content:"";position:absolute;inset:0;border-radius:2px;pointer-events:none;
+    background:linear-gradient(90deg,rgba(34,31,29,.16) 0%,rgba(34,31,29,.05) 2.4%,rgba(34,31,29,0) 7%);
+    box-shadow:inset 0 0 0 1px rgba(224,213,194,.75);
+  }
+  .pv-open:hover img,
+  .pv-open:focus-visible img{transform:translateY(-4px);box-shadow:0 1px 2px rgba(34,31,29,.14),0 24px 40px -18px rgba(34,31,29,.6),0 40px 60px -34px rgba(34,31,29,.5)}
+  .pv-zoom{
+    position:absolute;right:8px;bottom:8px;z-index:2;
+    display:inline-flex;align-items:center;gap:5px;
+    padding:5px 10px;border-radius:999px;
+    background:rgba(30,27,25,.82);color:#FBF7F0;
+    font-family:var(--serif);font-size:14px;letter-spacing:.02em;line-height:1.35;
+    white-space:nowrap;
+  }
+  .pv-card figcaption{
+    margin:12px 0 0;
+    font-size:15px;line-height:1.65;color:var(--ink-soft);
+    word-break:keep-all;
+  }
+  .pv-no{
+    display:inline-block;margin-right:7px;
+    font-family:var(--serif);font-size:14px;letter-spacing:.06em;
+    color:var(--ochre-deep);
+  }
+  .pv-foot{
+    margin:clamp(22px,3vw,30px) 0 0;
+    font-size:14.5px;line-height:1.8;color:var(--ink-soft);word-break:keep-all;
+  }
+
+  /* 확대 보기 모달 */
+  .pv-modal{
+    position:fixed;inset:0;z-index:90;
+    display:flex;align-items:center;justify-content:center;
+    padding:clamp(14px,3vw,34px);
+    background:rgba(22,18,15,.92);
+    -webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);
+  }
+  .pv-modal[hidden]{display:none}
+  .pv-modal-inner{
+    position:relative;display:flex;flex-direction:column;align-items:center;
+    gap:12px;max-width:min(94vw,900px);max-height:94vh;
+  }
+  .pv-modal img{
+    display:block;width:auto;height:auto;
+    max-width:100%;max-height:calc(94vh - 130px);
+    background:#fff;border-radius:2px;
+    box-shadow:0 30px 70px -24px rgba(0,0,0,.8);
+  }
+  .pv-modal-cap{
+    margin:0;font-size:16px;line-height:1.6;color:#F6EFE3;text-align:center;
+    word-break:keep-all;
+  }
+  .pv-modal-link{
+    display:inline-flex;align-items:center;gap:6px;
+    font-family:var(--serif);font-size:15px;color:#EBCB9E;
+    border-bottom:1px solid rgba(235,203,158,.55);padding-bottom:2px;
+  }
+  .pv-close{
+    position:fixed;top:14px;right:14px;z-index:2;
+    width:48px;height:48px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    background:rgba(250,246,238,.94);color:#1E1B19;
+    border:1px solid rgba(224,213,194,.9);
+    font-size:20px;line-height:1;cursor:pointer;
   }
 
   /* ---------- responsive ---------- */
@@ -640,11 +757,15 @@
     .hero .eyebrow{order:1;margin:0 0 12px}
     .hero h1{order:2;margin:0 0 18px}
     .hero .book-stage{order:3;padding:0;margin:2px auto 24px}
-    .hero .cta-row{order:4;max-width:560px;grid-template-columns:1fr 1fr}
-    .hero .hero-sub{order:5;margin:24px 0 0}
-    .hero .rule-short{order:6;margin:20px 0}
-    .hero .hero-desc{order:7;margin:0}
-    .hero .cta-note{order:8;margin:20px 0 0}
+    .hero .cta-guide{order:4;margin:0 0 12px}
+    .hero .cta-row{order:5;max-width:560px;grid-template-columns:1fr 1fr}
+    .hero .hero-sub{order:6;margin:24px 0 0}
+    .hero .rule-short{order:7;margin:20px 0}
+    .hero .hero-desc{order:8;margin:0}
+    .hero .cta-note{order:9;margin:20px 0 0}
+    .hero .cta-row{justify-content:center;margin-left:auto;margin-right:auto}
+    .hero .cta-guide{margin-left:auto;margin-right:auto;width:fit-content;max-width:560px}
+    .pv-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
     .hero .hero-desc{max-width:none}
     .book{width:min(58vw,268px);transform:rotateY(-8deg) rotateZ(-.5deg)}
     .about-grid{grid-template-columns:1fr}
@@ -666,43 +787,62 @@
     .hero .hero-sub,.hero .hero-desc,.hero .cta-note{text-align:center;margin-left:auto;margin-right:auto}
     .hero .rule-short{margin-left:auto;margin-right:auto}
   }
+
   @media (max-width:520px){
-    body{font-size:16px}
+    body{font-size:17px}
     .wrap{padding:0 20px}
     /* 작은 폰(360×640 안팎, 주소창 제외)에서도 표지와 구매 버튼 4개가 첫 화면에 들어오도록 압축 */
     .site-head .wrap{height:46px}
-    .hero{padding-top:8px;padding-bottom:40px}
-    .hero .eyebrow{letter-spacing:.14em;margin:0 0 4px;font-size:10.5px;gap:8px;line-height:1.5}
-    .hero .eyebrow::before{width:20px}
-    .hero h1{font-size:27px;line-height:1.22;margin-bottom:10px}
-    .hero h1 .small{font-size:.5em;margin-bottom:.08em}
-    .hero .hero-sub{font-size:13.5px;line-height:1.8;margin-top:18px}
-    .hero .book-stage{margin:2px auto 8px}
-    .book{width:min(45vw,176px)}
-    .book-shadow{width:min(42vw,162px);height:11px;margin-top:-3px}
-    .book-caption{margin-top:7px;letter-spacing:.14em;font-size:9.5px;line-height:1.4}
-    .hero .cta-row{grid-template-columns:1fr 1fr;gap:6px}
-    .btn{width:100%;min-width:0;padding:9px 6px 7px;font-size:14px}
-    .btn .btn-label{gap:6px;line-height:1.15}
-    .btn .ico{font-size:15px}
-    .btn .badge{font-size:10px;margin-top:3px;letter-spacing:.005em}
+    .hero{padding-top:6px;padding-bottom:40px}
+    .hero .eyebrow{letter-spacing:.12em;margin:0 0 4px;font-size:13.5px;gap:8px;line-height:1.4}
+    .hero .eyebrow::before{width:18px}
+    .hero h1{font-size:28px;line-height:1.2;margin-bottom:8px}
+    .hero h1 .small{font-size:.5em;margin-bottom:.06em}
+    .hero .hero-sub{font-size:16.5px;line-height:1.8;margin-top:18px}
+    .hero .book-stage{margin:0 auto 6px}
+    .book{width:min(41vw,152px)}
+    .book-shadow{width:min(38vw,140px);height:10px;margin-top:-2px}
+    .book-caption{margin-top:5px;letter-spacing:.1em;font-size:13.5px;line-height:1.4}
+    .hero .cta-guide{
+      width:auto;max-width:none;margin:0 0 8px;
+      font-size:14.5px;padding:6px 10px;gap:6px;border-radius:12px;
+    }
+    .hero .cta-guide .hand{font-size:14px}
+    .hero .cta-row{grid-template-columns:1fr 1fr;gap:8px}
+    .btn{width:100%;min-width:0;padding:8px 5px 7px;font-size:16px}
+    .btn .btn-label{gap:5px;line-height:1.15}
+    .btn .ico{font-size:16px}
+    .btn .badge{font-size:13.5px;margin-top:3px;letter-spacing:.005em;line-height:1.35}
+    .btn .go{font-size:13.5px;margin-top:5px;padding:1px 8px 2px;gap:4px;line-height:1.5}
+    .btn .go .arw{font-size:13.5px}
     .hero .hero-desc{margin-bottom:0}
-    .hero .cta-note{font-size:14px;line-height:1.75}
-    .cta-note .lib-jump{font-size:14px;padding:10px 16px}
+    .hero .cta-note{font-size:15.5px;line-height:1.75}
+    .cta-note .lib-jump{font-size:15px;padding:10px 16px}
     .lib-card{scroll-margin-top:60px}
     .anchor-alias{scroll-margin-top:60px}
     .stats{grid-template-columns:1fr}
     .stat{padding:12px 2px;display:flex;align-items:baseline;justify-content:space-between}
     .stat + .stat{border-left:0;border-top:1px solid var(--line-soft)}
     .stat .v{margin-top:0}
-    .toc-list li{font-size:14.5px;padding:13px 0}
+    .toc-list li{font-size:16.5px;padding:13px 0}
     .hero-sub .dot{display:none}
     .hero-sub .ph{display:block}
     .hero-sub .ph + .ph{margin-top:2px}
-    .closing .q{font-size:19px}
+    .closing .q{font-size:20px}
     .info-row{flex-direction:column;gap:2px}
     .info-row dt{flex:none}
     .price{padding:18px 20px}
+    /* 미리보기 — 폰에서도 두 장씩, 캡션은 14px 이상 */
+    .preview .sec-head{margin-bottom:22px}
+    .pv-grid{gap:12px 10px}
+    .pv-card figcaption{font-size:14px;line-height:1.55;margin-top:8px}
+    .pv-no{font-size:13.5px;margin-right:5px}
+    .pv-zoom{font-size:13.5px;padding:4px 8px;right:6px;bottom:6px;gap:4px}
+    .pv-foot{font-size:14px}
+    .pv-modal{padding:10px}
+    .pv-modal img{max-height:calc(94vh - 150px)}
+    .pv-modal-cap{font-size:15px}
+    .pv-close{width:44px;height:44px;top:10px;right:10px;font-size:18px}
   }
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
@@ -798,6 +938,7 @@
     <a class="brand" href="#top"><b>440년, 두 개의 추석</b><span class="sub"> · 기영희</span></a>
     <nav class="head-nav" aria-label="주요 메뉴">
       <a href="#about">이 책은</a>
+      <a href="#preview">미리보기</a>
       <a href="#points">세 가지 매력</a>
       <a href="#toc">차례</a>
       <a href="#author">지은이</a>
@@ -829,26 +970,32 @@
             한 권의 책이 되었습니다.
           </p>
 
+          <p class="cta-guide">원하시는 서점을 눌러 <b>바로 사러 가기</b> <span class="hand" aria-hidden="true">👇</span></p>
+
           <div class="cta-row">
             <!-- ▶ 종이책 링크: 부크크 판매 페이지 (2026-12-08 입점·판매 개시 확인) -->
             <a class="btn btn-paper" href="https://bookk.co.kr/bookStore/6b12c5077c379a705930d3ea" target="_blank" rel="noopener">
               <span class="btn-label"><span class="ico" aria-hidden="true">📖</span>부크크</span>
               <span class="badge">종이책 17,000원</span>
+              <span class="go">사러 가기 <span class="arw" aria-hidden="true">→</span></span>
             </a>
             <!-- ▶ 교보문고 전자책 (2026-12-10 확인, 정가 6,900원 · 교보 쿠폰 적용 시 6,210원) -->
             <a class="btn btn-kyobo" href="https://ebook-product.kyobobook.co.kr/dig/epd/ebook/E000013945897" target="_blank" rel="noopener">
               <span class="btn-label"><span class="ico" aria-hidden="true">📱</span>교보문고</span>
               <span class="badge">전자책 6,210원</span>
+              <span class="go">사러 가기 <span class="arw" aria-hidden="true">→</span></span>
             </a>
             <!-- ▶ 예스24 전자책 (2026-12-10 판매 개시 확인, 정가 6,900원 · 쿠폰혜택가 6,210원) -->
             <a class="btn btn-yes24" href="https://www.yes24.com/product/goods/204010501" target="_blank" rel="noopener">
               <span class="btn-label"><span class="ico" aria-hidden="true">📱</span>예스24</span>
               <span class="badge">전자책 6,210원</span>
+              <span class="go">사러 가기 <span class="arw" aria-hidden="true">→</span></span>
             </a>
             <!-- ▶ 유페이퍼 전자책 (2026-12-05 확인, 공개 접속 가능) -->
             <a class="btn btn-ebook" href="https://kie2002.upaper.kr/content/1232689" target="_blank" rel="noopener">
               <span class="btn-label"><span class="ico" aria-hidden="true">📄</span>유페이퍼</span>
               <span class="badge">전자책 6,900원</span>
+              <span class="go">사러 가기 <span class="arw" aria-hidden="true">→</span></span>
             </a>
           </div>
           <p class="cta-note">
@@ -936,11 +1083,58 @@
     </div>
   </section>
 
+  <!-- ============ PREVIEW (책 속 미리보기) ============ -->
+  <section class="section preview" id="preview">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="sec-label"><span class="num">02</span> 책 속 미리보기</p>
+        <h2 class="sec-title">본문 네 쪽을<br>그대로 펼쳐 봅니다</h2>
+        <p class="sec-lead">종이책 본문에서 네 쪽을 골라 그대로 옮겼습니다. 쪽을 누르면 크게 보실 수 있습니다.</p>
+      </div>
+
+      <div class="pv-grid">
+        <figure class="pv-card">
+          <button class="pv-open" type="button" data-full="preview/page-04.jpg" data-cap="4쪽 · 책의 차례 — 세 부 열두 장, 1568년과 2008년 두 축이 한눈에">
+            <img src="preview/page-04.jpg" alt="책 4쪽 차례 — 이야기를 시작하며, 두 개의 일기 440년 시간여행, 하나의 책으로 세 부분으로 나뉜 차례" width="1005" height="1409" loading="lazy" decoding="async">
+            <span class="pv-zoom"><span aria-hidden="true">🔍</span> 크게 보기</span>
+          </button>
+          <figcaption><span class="pv-no">4쪽</span>차례 — 세 부 열두 장, 1568년과 2008년 두 축이 한눈에</figcaption>
+        </figure>
+
+        <figure class="pv-card">
+          <button class="pv-open" type="button" data-full="preview/page-13.jpg" data-cap="13쪽 · 시어머님의 2008년 9월 10일 일기와 미암사당 실제 사진">
+            <img src="preview/page-13.jpg" alt="책 13쪽 2008년 9월 10일 시어머님의 일기 — 장에 갔다 온 하루와 물건값, 미암사당 실제 사진" width="1005" height="1409" loading="lazy" decoding="async">
+            <span class="pv-zoom"><span aria-hidden="true">🔍</span> 크게 보기</span>
+          </button>
+          <figcaption><span class="pv-no">13쪽</span>시어머님의 2008년 9월 10일 일기와 미암사당 실제 사진</figcaption>
+        </figure>
+
+        <figure class="pv-card">
+          <button class="pv-open" type="button" data-full="preview/page-59.jpg" data-cap="59쪽 · 두 시대의 살림을 손그림 아이콘으로 비교한 「단위」 편">
+            <img src="preview/page-59.jpg" alt="책 59쪽 — 익숙한 단위와 옛 단위가 함께 사용되었어요. 대추·달걀·사과·배추, 쌀·고기·택배 상자·1톤, 물·식용유·길이와 거리를 손그림 아이콘으로 정리한 쪽" width="1005" height="1409" loading="lazy" decoding="async">
+            <span class="pv-zoom"><span aria-hidden="true">🔍</span> 크게 보기</span>
+          </button>
+          <figcaption><span class="pv-no">59쪽</span>두 시대의 살림을 손그림 아이콘으로 비교한 「단위」 편</figcaption>
+        </figure>
+
+        <figure class="pv-card">
+          <button class="pv-open" type="button" data-full="preview/page-75.jpg" data-cap="75쪽 · 440년을 건너 만난 두 기록 — 미암 유희춘과 14대 종부 노혜남">
+            <img src="preview/page-75.jpg" alt="책 75쪽 — 440년을 건너 만난 두 기록. 1568년 미암 유희춘, 2008년 노혜남 두 사람을 나란히 놓고 미암사당 실제 모습을 담은 쪽" width="1005" height="1409" loading="lazy" decoding="async">
+            <span class="pv-zoom"><span aria-hidden="true">🔍</span> 크게 보기</span>
+          </button>
+          <figcaption><span class="pv-no">75쪽</span>440년을 건너 만난 두 기록 — 미암 유희춘과 노혜남</figcaption>
+        </figure>
+      </div>
+
+      <p class="pv-foot">미리보기는 종이책 본문 그대로입니다. 화면에서 보는 색과 인쇄된 종이의 색은 조금 다를 수 있습니다.</p>
+    </div>
+  </section>
+
   <!-- ============ POINTS ============ -->
   <section class="section points" id="points">
     <div class="wrap">
       <div class="sec-head">
-        <p class="sec-label"><span class="num">02</span> 책 속 세 가지 매력</p>
+        <p class="sec-label"><span class="num">03</span> 책 속 세 가지 매력</p>
         <h2 class="sec-title">읽고 나면, 오늘 하루를<br>적어 두고 싶어지는 책</h2>
       </div>
 
@@ -977,7 +1171,7 @@
   <section class="section toc" id="toc">
     <div class="wrap">
       <div class="sec-head">
-        <p class="sec-label"><span class="num">03</span> 차례</p>
+        <p class="sec-label"><span class="num">04</span> 차례</p>
         <h2 class="sec-title">440년을 건너는<br>열두 개의 장</h2>
       </div>
       <ul class="toc-list">
@@ -1001,7 +1195,7 @@
   <section class="section author" id="author">
     <div class="wrap">
       <div class="sec-head">
-        <p class="sec-label"><span class="num">04</span> 지은이</p>
+        <p class="sec-label"><span class="num">05</span> 지은이</p>
       </div>
       <div class="author-grid">
         <div class="seal" aria-hidden="true">
@@ -1120,5 +1314,55 @@
   </footer>
 
 </main>
+
+<!-- ============ PREVIEW ZOOM ============ -->
+<div class="pv-modal" id="pv-modal" role="dialog" aria-modal="true" aria-labelledby="pv-modal-cap" hidden>
+  <button class="pv-close" type="button" aria-label="미리보기 닫기">✕</button>
+  <div class="pv-modal-inner">
+    <img id="pv-modal-img" src="preview/page-04.jpg" alt="">
+    <p class="pv-modal-cap" id="pv-modal-cap"></p>
+    <a class="pv-modal-link" id="pv-modal-link" href="preview/page-04.jpg" target="_blank" rel="noopener">원본 크기로 열기 <span aria-hidden="true">↗</span></a>
+  </div>
+</div>
+
+<script>
+(function(){
+  var modal=document.getElementById('pv-modal');
+  if(!modal) return;
+  var mimg=document.getElementById('pv-modal-img');
+  var mcap=document.getElementById('pv-modal-cap');
+  var mlink=document.getElementById('pv-modal-link');
+  var closeBtn=modal.querySelector('.pv-close');
+  var lastFocus=null;
+
+  function open(btn){
+    var full=btn.getAttribute('data-full');
+    var inner=btn.querySelector('img');
+    mimg.src=full;
+    mimg.alt=inner?inner.alt:'';
+    mcap.textContent=btn.getAttribute('data-cap')||'';
+    mlink.href=full;
+    lastFocus=btn;
+    modal.hidden=false;
+    document.documentElement.style.overflow='hidden';
+    closeBtn.focus();
+  }
+  function close(){
+    modal.hidden=true;
+    mimg.removeAttribute('src');
+    document.documentElement.style.overflow='';
+    if(lastFocus){lastFocus.focus();}
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll('.pv-open'),function(btn){
+    btn.addEventListener('click',function(){open(btn);});
+  });
+  closeBtn.addEventListener('click',close);
+  modal.addEventListener('click',function(e){ if(e.target===modal){close();} });
+  document.addEventListener('keydown',function(e){
+    if(!modal.hidden && (e.key==='Escape'||e.key==='Esc')){close();}
+  });
+})();
+</script>
 </body>
 </html>
