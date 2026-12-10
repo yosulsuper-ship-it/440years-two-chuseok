@@ -236,12 +236,28 @@
     box-shadow:0 14px 24px -16px rgba(34,31,29,.4);
   }
   .cta-note{
-    font-size:12.5px;line-height:1.8;color:var(--ink-mute);
+    font-size:13.5px;line-height:1.75;color:var(--ink-soft);
     margin:16px 0 0;letter-spacing:.01em;word-break:keep-all;
   }
   .cta-note .mark{
     display:inline-block;width:5px;height:5px;border-radius:50%;
     background:var(--candle);margin-right:7px;vertical-align:middle;
+  }
+  /* 도서관 희망도서 안내 → 아래 신청 정보 상자로 바로 가는 버튼(손가락 터치 영역 44px) */
+  .cta-note .lib-jump{
+    display:inline-flex;align-items:center;justify-content:center;gap:7px;
+    min-height:44px;margin:10px 0 0;padding:9px 16px;
+    border:1px solid rgba(176,106,59,.6);border-radius:999px;
+    background:rgba(255,250,244,.92);color:var(--ochre-deep);
+    font-family:var(--serif);font-size:13.5px;line-height:1.4;letter-spacing:.04em;
+    text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;
+    -webkit-tap-highlight-color:transparent;
+    transition:background .25s ease,border-color .25s ease,transform .25s ease;
+  }
+  .cta-note .lib-jump .arw{text-decoration:none;font-size:15px;line-height:1}
+  .cta-note .lib-jump:hover,
+  .cta-note .lib-jump:focus-visible{
+    background:#fff;border-color:var(--ochre-deep);transform:translateY(-1px);
   }
 
   /* ---------- book mockup ---------- */
@@ -581,7 +597,10 @@
     border:1px solid var(--line);
     background:rgba(255,255,255,.5);
     padding:clamp(22px,2.8vw,32px);
+    /* 첫 화면의 [도서관 신청 정보 바로 보기]로 이동할 때 고정 머리에 가리지 않도록 */
+    scroll-margin-top:74px;
   }
+  .anchor-alias{display:block;height:0;overflow:hidden;scroll-margin-top:74px}
   .lib-label{
     font-family:var(--serif);font-size:11px;letter-spacing:.24em;
     color:var(--ochre-deep);margin:0 0 12px;
@@ -668,6 +687,10 @@
     .btn .ico{font-size:15px}
     .btn .badge{font-size:10px;margin-top:3px;letter-spacing:.005em}
     .hero .hero-desc{margin-bottom:0}
+    .hero .cta-note{font-size:14px;line-height:1.75}
+    .cta-note .lib-jump{font-size:14px;padding:10px 16px}
+    .lib-card{scroll-margin-top:60px}
+    .anchor-alias{scroll-margin-top:60px}
     .stats{grid-template-columns:1fr}
     .stat{padding:12px 2px;display:flex;align-items:baseline;justify-content:space-between}
     .stat + .stat{border-left:0;border-top:1px solid var(--line-soft)}
@@ -831,8 +854,11 @@
           <p class="cta-note">
             <span class="mark"></span>종이책은 부크크 17,000원 · 전자책은 세 곳 모두 6,900원<br>
             교보문고·예스24는 쿠폰을 받으면 6,210원입니다.<br>
-            교보문고·예스24·부크크는 카카오·네이버 간편 로그인으로 바로 구매하실 수 있습니다. (유페이퍼는 자체 회원가입 필요)<br>
-            도서관 희망도서로 신청하실 때는 아래 도서 정보를 그대로 옮겨 적으시면 됩니다.
+            교보문고·예스24·부크크는 카카오·네이버 간편 로그인으로 바로 구매하실 수 있습니다. (유페이퍼는 자체 회원가입 필요)
+          </p>
+          <p class="cta-note" style="margin-top:10px">
+            <span class="mark"></span>도서관 희망도서로 신청하실 때는 아래 도서 정보를 그대로 옮겨 적으시면 됩니다.<br>
+            <a class="lib-jump" href="#lib-apply">도서관 신청 정보 바로 보기 <span class="arw" aria-hidden="true">↓</span></a>
           </p>
         </div>
 
@@ -1064,7 +1090,8 @@
         </div>
       </div>
 
-      <div class="lib-card" id="library">
+      <div class="lib-card" id="lib-apply">
+        <span id="library" class="anchor-alias" aria-hidden="true"></span>
         <p class="lib-label">도서관 희망도서 신청</p>
         <h3>도서관에 신청하실 때, 이대로 적어 주세요</h3>
         <p class="lib-lead">
