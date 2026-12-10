@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <title>shot</title>
 <style>
-  html,body{margin:0;background:#E9E2D4;font:600 14px/1.4 -apple-system,'Malgun Gothic',sans-serif;color:#3D3630}
-  .wrap{padding:18px}
-  .label{font-size:13px;letter-spacing:.06em;color:#5B5148;margin:0 0 8px}
-  .stage{display:inline-block;line-height:0;border:1px solid #CDC0AC;border-radius:10px;overflow:hidden;box-shadow:0 14px 30px -16px rgba(0,0,0,.45);background:#fff}
+  html,body{margin:0;background:#F4EDE0;font:600 14px/1.4 -apple-system,'Malgun Gothic',sans-serif;color:#3D3630;overflow:hidden}
+  .wrap{padding:0}
+  .label{display:none}
+  .stage{display:inline-block;line-height:0}
   iframe{border:0;display:block}
 </style>
 </head>
@@ -18,14 +18,17 @@
 </div>
 <script>
 (function(){
-  var p = new URLSearchParams(location.search).get('p') || 'hero360';
+  var q = new URLSearchParams(location.search);
+  var p = q.get('p') || 'hero360';
+  var off = parseInt(q.get('off') || '0', 10);
   var cfg = {
     hero360:{w:360,h:640,tag:'360 × 640 · 첫 화면'},
     hero390:{w:390,h:844,tag:'390 × 844 · 첫 화면'},
     hero768:{w:768,h:1024,tag:'768 × 1024 · 첫 화면'},
-    preview:{w:390,h:1000,tag:'390 × 844 · 책 속 미리보기', hash:'#preview'},
+    preview:{w:390,h:1044,tag:'390 · 책 속 미리보기', hash:'#preview'},
     tab:{w:1280,h:800,tag:'1280 × 800 · 첫 화면'}
   }[p];
+  if(q.get('h')){ cfg.h = parseInt(q.get('h'),10); }
   var stage = document.getElementById('stage');
   document.getElementById('label').textContent = cfg.tag;
   var t = Date.now();
@@ -36,16 +39,14 @@
   f.addEventListener('load', function(){
     setTimeout(function(){
       try{
-        var d = f.contentDocument;
+        var d = f.contentDocument, w = f.contentWindow;
         if(p === 'preview'){
           var sec = d.getElementById('preview');
-          var top = sec.getBoundingClientRect().top + f.contentWindow.scrollY;
-          var h = Math.ceil(sec.getBoundingClientRect().height);
-          f.height = h + 4;
-          f.contentWindow.scrollTo(0, Math.round(top) - 2);
+          var top = sec.getBoundingClientRect().top + w.scrollY;
+          w.scrollTo(0, Math.round(top) + off);
         }
       }catch(e){}
-      document.title = 'ready ' + p;
+      document.title = 'ready ' + p + ' ' + off;
     }, 900);
   });
 })();
