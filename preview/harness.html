@@ -16,6 +16,9 @@
   <div><div>390x844</div><iframe id="f390" src="../index.html?h=390" width="390" height="844"></iframe></div>
   <div><div>1280x800</div><iframe id="f1280" src="../index.html?h=1280" width="1280" height="800"></iframe></div>
 </div>
+<div class="row">
+  <div><div>768x1024</div><iframe id="f768" src="../index.html?h=768" width="768" height="1024"></iframe></div>
+</div>
 <pre id="out">measuring…</pre>
 <script>
 function measure(doc, win){
@@ -89,7 +92,7 @@ function measure(doc, win){
   return out;
 }
 async function run(){
-  const ids=['f360','f390','f1280'];
+  const ids=['f360','f390','f768','f1280'];
   const res={};
   for(const id of ids){
     const f=document.getElementById(id);
