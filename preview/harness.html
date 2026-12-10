@@ -12,12 +12,12 @@
 </head>
 <body>
 <div class="row">
-  <div><div>360x640</div><iframe id="f360" src="../index.html?h=360" width="360" height="640"></iframe></div>
-  <div><div>390x844</div><iframe id="f390" src="../index.html?h=390" width="390" height="844"></iframe></div>
-  <div><div>1280x800</div><iframe id="f1280" src="../index.html?h=1280" width="1280" height="800"></iframe></div>
+  <div><div>360x640</div><iframe id="f360" src="about:blank" width="360" height="640"></iframe></div>
+  <div><div>390x844</div><iframe id="f390" src="about:blank" width="390" height="844"></iframe></div>
+  <div><div>1280x800</div><iframe id="f1280" src="about:blank" width="1280" height="800"></iframe></div>
 </div>
 <div class="row">
-  <div><div>768x1024</div><iframe id="f768" src="../index.html?h=768" width="768" height="1024"></iframe></div>
+  <div><div>768x1024</div><iframe id="f768" src="about:blank" width="768" height="1024"></iframe></div>
 </div>
 <pre id="out">measuring…</pre>
 <script>
@@ -94,11 +94,17 @@ function measure(doc, win){
 async function run(){
   const ids=['f360','f390','f768','f1280'];
   const res={};
+  const t=Date.now();
+  for(const id of ids){
+    const f=document.getElementById(id);
+    f.src='../index.html?h='+id+'&t='+t;
+  }
+  await new Promise(r=>setTimeout(r,2500));
   for(const id of ids){
     const f=document.getElementById(id);
     const doc=f.contentDocument, win=f.contentWindow;
     try{ await doc.fonts.ready; }catch(e){}
-    await new Promise(r=>setTimeout(r,500));
+    await new Promise(r=>setTimeout(r,300));
     res[id]=measure(doc,win);
   }
   document.getElementById('out').textContent=JSON.stringify(res,null,1);
