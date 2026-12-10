@@ -119,11 +119,11 @@
   .hero .wrap{position:relative}
   .hero-grid{
     display:grid;
-    grid-template-columns:1fr 1fr;
-    gap:clamp(32px,5vw,72px);
+    grid-template-columns:1.09fr .91fr;
+    gap:clamp(28px,4.2vw,60px);
     align-items:center;
   }
-  .hero-copy{max-width:520px}
+  .hero-copy{max-width:600px}
 
   .eyebrow{
     display:inline-flex;align-items:center;gap:10px;
@@ -168,34 +168,61 @@
   }
 
   /* CTA */
-  .cta-row{display:flex;flex-wrap:wrap;gap:14px;align-items:stretch}
+  .cta-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:stretch}
   .btn{
     position:relative;
     display:inline-flex;flex-direction:column;align-items:center;justify-content:center;
-    min-width:216px;
-    padding:18px 26px 16px;
+    min-width:0;
+    text-align:center;
+    padding:17px 14px 15px;
     font-family:var(--serif);
-    font-size:17px;font-weight:600;letter-spacing:.04em;
+    font-size:16px;font-weight:600;letter-spacing:.02em;
     border-radius:3px;
     border:1px solid transparent;
     transition:transform .25s ease, box-shadow .25s ease, background-color .25s ease, color .25s ease, border-color .25s ease;
   }
-  .btn .btn-label{display:inline-flex;align-items:center;gap:9px;line-height:1.2}
-  .btn .ico{font-size:19px;line-height:1}
+  .btn .btn-label{display:inline-flex;align-items:center;gap:8px;line-height:1.2;white-space:nowrap}
+  .btn .ico{font-size:18px;line-height:1}
   .btn .badge{
-    font-family:var(--body);font-size:12.5px;font-weight:700;
-    letter-spacing:.05em;opacity:.92;margin-top:7px;
+    font-family:var(--body);font-size:12px;font-weight:700;
+    letter-spacing:.02em;opacity:.92;margin-top:7px;white-space:nowrap;
   }
   .btn-paper{
     background:var(--ink);color:#FBF7F0;
     box-shadow:0 12px 24px -12px rgba(34,31,29,.6);
   }
   .btn-paper:hover{background:#100E0D;transform:translateY(-2px);box-shadow:0 18px 28px -14px rgba(34,31,29,.62)}
-  .btn-ebook{
-    background:var(--ochre-deep);color:#FFF4E8;
-    box-shadow:0 12px 24px -12px rgba(142,78,39,.55);
+  /* 교보문고 전자책 — 첫 화면에서 가장 먼저 눈에 들어오도록 강조 */
+  .btn-kyobo{
+    background:linear-gradient(180deg,#D4762F 0%, #B85A22 100%);
+    color:#FFF7EE;
+    border-color:rgba(196,161,90,.9);
+    box-shadow:
+      inset 0 0 0 1px rgba(255,236,206,.28),
+      0 0 0 2px rgba(196,161,90,.22),
+      0 16px 28px -12px rgba(184,90,34,.6);
   }
-  .btn-ebook:hover{background:#7A4220;transform:translateY(-2px);box-shadow:0 18px 28px -14px rgba(142,78,39,.6)}
+  .btn-kyobo .badge{color:#FFE9CF;opacity:1}
+  .btn-kyobo:hover{
+    background:linear-gradient(180deg,#E08339 0%, #A84F1C 100%);
+    transform:translateY(-2px);
+    box-shadow:
+      inset 0 0 0 1px rgba(255,236,206,.4),
+      0 0 0 2px rgba(196,161,90,.34),
+      0 20px 32px -12px rgba(184,90,34,.66);
+  }
+  /* 유페이퍼 전자책 — 보조 버튼(테두리형) */
+  .btn-ebook{
+    background:rgba(255,255,255,.6);color:var(--ink-soft);
+    border-color:var(--line);
+    box-shadow:none;
+  }
+  .btn-ebook .badge{color:var(--ink-mute);opacity:1}
+  .btn-ebook:hover{
+    background:#fff;color:var(--ink);border-color:rgba(176,106,59,.55);
+    transform:translateY(-2px);
+    box-shadow:0 14px 24px -16px rgba(34,31,29,.4);
+  }
   .cta-note{
     font-size:12.5px;line-height:1.8;color:var(--ink-mute);
     margin:16px 0 0;letter-spacing:.01em;word-break:keep-all;
@@ -508,7 +535,7 @@
   }
   .info-row dd{margin:0;color:var(--ink);flex:1 1 auto;word-break:keep-all}
   .info-row dd .soon{
-    display:inline-block;font-size:11px;letter-spacing:.1em;
+    display:inline-block;font-size:11px;letter-spacing:.1em;white-space:nowrap;
     border:1px solid rgba(176,106,59,.45);color:var(--ochre-deep);
     padding:1px 7px;border-radius:2px;margin-left:8px;vertical-align:1px;
   }
@@ -520,7 +547,7 @@
   .info-row dd a:hover{border-bottom-color:var(--ochre-deep)}
 
   .price-band{
-    display:grid;grid-template-columns:1fr 1fr;gap:14px;
+    display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;
     margin:34px 0 0;
   }
   .price{
@@ -528,9 +555,14 @@
     padding:22px 24px;display:flex;align-items:center;justify-content:space-between;
     gap:14px;flex-wrap:wrap;
   }
-  .price .k{font-family:var(--serif);font-size:14px;letter-spacing:.1em;color:var(--ink-soft)}
+  .price .k{font-family:var(--serif);font-size:14px;letter-spacing:.08em;color:var(--ink-soft)}
   .price .v{font-family:var(--serif);font-weight:400;font-size:20px;letter-spacing:.03em;color:var(--ink)}
   .price .v .won{font-size:13px;color:var(--ink-mute);margin-left:2px}
+  .price .v .sub{
+    display:block;font-family:var(--body);font-weight:400;
+    font-size:11.5px;letter-spacing:.01em;color:var(--ochre-deep);margin-top:4px;
+  }
+  .price.pick{border-color:rgba(196,161,90,.75);background:linear-gradient(180deg,#FDF7EC 0%, #FBF1E3 100%)}
 
   /* ---------- library wish-book ---------- */
   .lib-card{
@@ -578,7 +610,8 @@
     .hero .eyebrow{order:1;margin:0 0 12px}
     .hero h1{order:2;margin:0 0 18px}
     .hero .book-stage{order:3;padding:0;margin:2px auto 24px}
-    .hero .cta-row{order:4;max-width:560px}
+    .hero .cta-row{order:4;max-width:560px;grid-template-columns:1fr 1fr}
+    .hero .cta-row .btn-paper{grid-column:1 / -1}
     .hero .hero-sub{order:5;margin:24px 0 0}
     .hero .rule-short{order:6;margin:20px 0}
     .hero .hero-desc{order:7;margin:0}
@@ -616,9 +649,11 @@
     .book{width:min(56vw,214px)}
     .book-shadow{width:min(50vw,192px);height:16px;margin-top:-2px}
     .book-caption{margin-top:12px;letter-spacing:.16em;font-size:10px}
-    .cta-row{flex-direction:column;align-items:stretch;gap:10px}
-    .btn{width:100%;min-width:0;padding:17px 20px 15px;font-size:16.5px}
-    .btn .badge{font-size:12px;margin-top:6px;letter-spacing:.04em}
+    .hero .cta-row{grid-template-columns:1fr;gap:10px}
+    .btn{width:100%;min-width:0;padding:16px 16px 14px;font-size:16px}
+    .btn .btn-label{gap:7px}
+    .btn .ico{font-size:17px}
+    .btn .badge{font-size:11.5px;margin-top:6px;letter-spacing:.01em}
     .hero .hero-desc{margin-bottom:0}
     .stats{grid-template-columns:1fr}
     .stat{padding:12px 2px;display:flex;align-items:baseline;justify-content:space-between}
@@ -667,22 +702,40 @@
     "availability": "https://schema.org/InStock",
     "url": "https://kie2002.upaper.kr/content/1232689"
   },
-  "workExample": {
-    "@type": "Book",
-    "isbn": "979-11-12-39212-1",
-    "publisher": { "@type": "Organization", "name": "부크크" },
-    "bookFormat": "https://schema.org/Paperback",
-    "inLanguage": "ko",
-    "numberOfPages": 118,
-    "datePublished": "2026-12-15",
-    "offers": {
-      "@type": "Offer",
-      "price": "17000",
-      "priceCurrency": "KRW",
-      "availability": "https://schema.org/InStock",
-      "url": "https://bookk.co.kr/bookStore/6b12c5077c379a705930d3ea"
+  "workExample": [
+    {
+      "@type": "Book",
+      "isbn": "979-11-444-5521-4",
+      "publisher": { "@type": "Organization", "name": "교보문고" },
+      "bookFormat": "https://schema.org/EBook",
+      "inLanguage": "ko",
+      "numberOfPages": 119,
+      "datePublished": "2026-12-15",
+      "offers": {
+        "@type": "Offer",
+        "price": "6900",
+        "priceCurrency": "KRW",
+        "availability": "https://schema.org/InStock",
+        "url": "https://ebook-product.kyobobook.co.kr/dig/epd/ebook/E000013945897"
+      }
+    },
+    {
+      "@type": "Book",
+      "isbn": "979-11-12-39212-1",
+      "publisher": { "@type": "Organization", "name": "부크크" },
+      "bookFormat": "https://schema.org/Paperback",
+      "inLanguage": "ko",
+      "numberOfPages": 118,
+      "datePublished": "2026-12-15",
+      "offers": {
+        "@type": "Offer",
+        "price": "17000",
+        "priceCurrency": "KRW",
+        "availability": "https://schema.org/InStock",
+        "url": "https://bookk.co.kr/bookStore/6b12c5077c379a705930d3ea"
+      }
     }
-  }
+  ]
 }
 </script>
 </head>
@@ -730,14 +783,21 @@
               <span class="btn-label"><span class="ico" aria-hidden="true">📖</span>종이책 구매하기</span>
               <span class="badge">17,000원 · 부크크</span>
             </a>
-            <!-- ▶ 전자책 링크: 유페이퍼 판매 페이지 (2026-12-05 확인, 공개 접속 가능) -->
-            <a class="btn btn-ebook" href="https://kie2002.upaper.kr/content/1232689" target="_blank" rel="noopener">
+            <!-- ▶ 교보문고 전자책 (2026-12-10 확인, 정가 6,900원 · 교보 쿠폰 적용 시 6,210원) -->
+            <a class="btn btn-kyobo" href="https://ebook-product.kyobobook.co.kr/dig/epd/ebook/E000013945897" target="_blank" rel="noopener">
               <span class="btn-label"><span class="ico" aria-hidden="true">📱</span>전자책 구매하기</span>
+              <span class="badge">교보문고 · 간편로그인</span>
+            </a>
+            <!-- ▶ 유페이퍼 전자책 (2026-12-05 확인, 공개 접속 가능) -->
+            <a class="btn btn-ebook" href="https://kie2002.upaper.kr/content/1232689" target="_blank" rel="noopener">
+              <span class="btn-label"><span class="ico" aria-hidden="true">📄</span>전자책 구매하기</span>
               <span class="badge">6,900원 · 유페이퍼</span>
             </a>
           </div>
           <p class="cta-note">
-            <span class="mark"></span>전자책은 유페이퍼에서 (PDF · 6,900원), 종이책은 부크크에서 (A5 · 118쪽 · 17,000원) 바로 구매하실 수 있습니다.<br>
+            <span class="mark"></span>종이책은 부크크 17,000원 · 전자책은 교보문고·유페이퍼 6,900원<br>
+            교보문고·부크크는 카카오·네이버 간편 로그인으로 바로 구매하실 수 있습니다.<br>
+            (유페이퍼는 자체 회원가입 필요)<br>
             도서관 희망도서로 신청하실 때는 아래 도서 정보를 그대로 옮겨 적으시면 됩니다.
           </p>
         </div>
@@ -944,7 +1004,7 @@
         </dl>
         <dl style="margin:0">
           <div class="info-row"><dt>출간일</dt><dd>2026년 12월 15일</dd></div>
-          <div class="info-row"><dt>전자책</dt><dd><a href="https://kie2002.upaper.kr/content/1232689" target="_blank" rel="noopener">유페이퍼 <span class="soon">판매 중</span></a></dd></div>
+          <div class="info-row"><dt>전자책</dt><dd><a href="https://ebook-product.kyobobook.co.kr/dig/epd/ebook/E000013945897" target="_blank" rel="noopener">교보문고 <span class="soon">판매 중</span></a><br><a href="https://kie2002.upaper.kr/content/1232689" target="_blank" rel="noopener">유페이퍼 <span class="soon">판매 중</span></a></dd></div>
           <div class="info-row"><dt>종이책</dt><dd><a href="https://bookk.co.kr/bookStore/6b12c5077c379a705930d3ea" target="_blank" rel="noopener">부크크 <span class="soon">판매 중</span></a></dd></div>
           <div class="info-row"><dt>판형</dt><dd>A5 (148 × 210mm) · 종이책</dd></div>
           <div class="info-row"><dt>대상</dt><dd>청소년부터 어른까지, 가족과 함께</dd></div>
@@ -953,12 +1013,16 @@
 
       <div class="price-band">
         <div class="price">
-          <span class="k">유페이퍼 전자책</span>
-          <span class="v">6,900<span class="won">원</span></span>
-        </div>
-        <div class="price">
           <span class="k">부크크 종이책</span>
           <span class="v">17,000<span class="won">원</span></span>
+        </div>
+        <div class="price pick">
+          <span class="k">교보문고 전자책</span>
+          <span class="v">6,900<span class="won">원</span><span class="sub">교보 쿠폰 적용 시 6,210원</span></span>
+        </div>
+        <div class="price">
+          <span class="k">유페이퍼 전자책</span>
+          <span class="v">6,900<span class="won">원</span></span>
         </div>
       </div>
 
@@ -971,7 +1035,7 @@
         <dl class="lib-list" style="margin:0">
           <div class="info-row"><dt>도서명</dt><dd>440년, 두 개의 추석</dd></div>
           <div class="info-row"><dt>지은이</dt><dd>기영희</dd></div>
-          <div class="info-row"><dt>출판·유통</dt><dd>전자책 유페이퍼 · 종이책 부크크</dd></div>
+          <div class="info-row"><dt>출판·유통</dt><dd>전자책 교보문고·유페이퍼 · 종이책 부크크</dd></div>
           <div class="info-row"><dt>전자책 ISBN</dt><dd>979-11-444-5521-4</dd></div>
           <div class="info-row"><dt>종이책 ISBN</dt><dd>979-11-12-39212-1</dd></div>
           <div class="info-row"><dt>정가</dt><dd>6,900원 (전자책) · 17,000원 (종이책)</dd></div>
