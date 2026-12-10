@@ -640,20 +640,23 @@
   @media (max-width:520px){
     body{font-size:16px}
     .wrap{padding:0 20px}
-    .hero{padding-top:16px;padding-bottom:44px}
-    .eyebrow{letter-spacing:.16em;margin-bottom:8px;font-size:11px}
-    .hero h1{font-size:33px;line-height:1.24;margin-bottom:14px}
-    .hero h1 .small{font-size:.5em;margin-bottom:.1em}
-    .hero .hero-sub{font-size:13.5px;line-height:1.8;margin-top:20px}
-    .hero .book-stage{margin:2px auto 20px}
-    .book{width:min(56vw,214px)}
-    .book-shadow{width:min(50vw,192px);height:16px;margin-top:-2px}
-    .book-caption{margin-top:12px;letter-spacing:.16em;font-size:10px}
-    .hero .cta-row{grid-template-columns:1fr;gap:10px}
-    .btn{width:100%;min-width:0;padding:16px 16px 14px;font-size:16px}
-    .btn .btn-label{gap:7px}
-    .btn .ico{font-size:17px}
-    .btn .badge{font-size:11.5px;margin-top:6px;letter-spacing:.01em}
+    /* 작은 폰(360×640 안팎, 주소창 제외)에서도 표지와 구매 버튼 3개가 첫 화면에 들어오도록 압축 */
+    .site-head .wrap{height:46px}
+    .hero{padding-top:8px;padding-bottom:40px}
+    .hero .eyebrow{letter-spacing:.14em;margin:0 0 4px;font-size:10.5px;gap:8px;line-height:1.5}
+    .hero .eyebrow::before{width:20px}
+    .hero h1{font-size:27px;line-height:1.22;margin-bottom:10px}
+    .hero h1 .small{font-size:.5em;margin-bottom:.08em}
+    .hero .hero-sub{font-size:13.5px;line-height:1.8;margin-top:18px}
+    .hero .book-stage{margin:2px auto 8px}
+    .book{width:min(45vw,176px)}
+    .book-shadow{width:min(42vw,162px);height:11px;margin-top:-3px}
+    .book-caption{margin-top:7px;letter-spacing:.14em;font-size:9.5px;line-height:1.4}
+    .hero .cta-row{grid-template-columns:1fr;gap:7px}
+    .btn{width:100%;min-width:0;padding:10px 14px 8px;font-size:15px}
+    .btn .btn-label{gap:7px;line-height:1.15}
+    .btn .ico{font-size:16px}
+    .btn .badge{font-size:10.5px;margin-top:3px;letter-spacing:.01em}
     .hero .hero-desc{margin-bottom:0}
     .stats{grid-template-columns:1fr}
     .stat{padding:12px 2px;display:flex;align-items:baseline;justify-content:space-between}
