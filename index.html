@@ -661,7 +661,7 @@
   /* ---------- preview (책 속 미리보기) ---------- */
   .preview{background:linear-gradient(180deg,#FBF7F0 0%, #F7EFE1 100%)}
   .pv-grid{
-    display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+    display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
     gap:clamp(16px,2.2vw,28px);
     margin:clamp(8px,2vw,18px) 0 0;
   }
@@ -1089,8 +1089,8 @@
     <div class="wrap">
       <div class="sec-head">
         <p class="sec-label"><span class="num">02</span> 책 속 미리보기</p>
-        <h2 class="sec-title">본문 네 쪽을<br>그대로 펼쳐 봅니다</h2>
-        <p class="sec-lead">종이책 본문에서 네 쪽을 골라 그대로 옮겼습니다. 쪽을 누르면 크게 보실 수 있습니다.</p>
+        <h2 class="sec-title">본문 여섯 쪽을<br>그대로 펼쳐 봅니다</h2>
+        <p class="sec-lead">종이책 본문에서 여섯 쪽을 골라 그대로 옮겼습니다. 쪽을 누르면 크게 보실 수 있습니다.</p>
       </div>
 
       <div class="pv-grid">
@@ -1103,14 +1103,6 @@
         </figure>
 
         <figure class="pv-card">
-          <button class="pv-open" type="button" data-full="preview/page-13.jpg" data-cap="13쪽 · 시어머님의 2008년 9월 10일 일기와 미암사당 실제 사진">
-            <img src="preview/page-13.jpg" alt="책 13쪽 2008년 9월 10일 시어머님의 일기 — 장에 갔다 온 하루와 물건값, 미암사당 실제 사진" width="1005" height="1409" loading="lazy" decoding="async">
-            <span class="pv-zoom"><span aria-hidden="true">🔍</span> 크게 보기</span>
-          </button>
-          <figcaption><span class="pv-no">13쪽</span>시어머님의 2008년 9월 10일 일기와 사당 사진</figcaption>
-        </figure>
-
-        <figure class="pv-card">
           <button class="pv-open" type="button" data-full="preview/page-59.jpg" data-cap="59쪽 · 두 시대의 살림을 손그림 아이콘으로 비교한 「단위」 편">
             <img src="preview/page-59.jpg" alt="책 59쪽 — 익숙한 단위와 옛 단위가 함께 사용되었어요. 대추·달걀·사과·배추, 쌀·고기·택배 상자·1톤, 물·식용유·길이와 거리를 손그림 아이콘으로 정리한 쪽" width="1005" height="1409" loading="lazy" decoding="async">
             <span class="pv-zoom"><span aria-hidden="true">🔍</span> 크게 보기</span>
@@ -1119,11 +1111,35 @@
         </figure>
 
         <figure class="pv-card">
+          <button class="pv-open" type="button" data-full="preview/page-75.jpg" data-cap="75쪽 · 440년을 건너 만난 두 기록 — 1568년 미암일기와 2008년 어머님의 일기, 그리고 미암사당 가는 길">
+            <img src="preview/page-75.jpg" alt="책 75쪽 — 440년을 건너 만난 두 기록. 1568년 미암일기와 2008년 어머님의 일기 두 갈래를 나란히 놓고, 초록 잎이 우거진 미암사당 가는 길을 담은 실제 사진" width="1005" height="1409" loading="lazy" decoding="async">
+            <span class="pv-zoom"><span aria-hidden="true">🔍</span> 크게 보기</span>
+          </button>
+          <figcaption><span class="pv-no">75쪽</span>440년을 건너 만난 두 기록과 사당 가는 길</figcaption>
+        </figure>
+
+        <figure class="pv-card">
           <button class="pv-open" type="button" data-full="preview/page-106.jpg" data-cap="106쪽 · 2008년 11월 5일 일기 — 흑인 오바마가 미국 대통령이 되었다고 전 세계가 난리라는 소식">
             <img src="preview/page-106.jpg" alt="책 106쪽 2008년 11월 5일 시어머님의 일기 — 흑인 오바마가 미국 대통령이 되었다고 전 세계가 난리라는 소식, 형과 병원 다녀온 일, 고구마를 담은 하루와 손글씨 일기 사진" width="1005" height="1409" loading="lazy" decoding="async">
             <span class="pv-zoom"><span aria-hidden="true">🔍</span> 크게 보기</span>
           </button>
           <figcaption><span class="pv-no">106쪽</span>2008년 11월 5일 — 오바마 당선을 적은 어머님 일기</figcaption>
+        </figure>
+
+        <figure class="pv-card">
+          <button class="pv-open" type="button" data-full="preview/page-110.jpg" data-cap="110쪽 · 2008년 어머님의 일기장 — 요리 사진과 손글씨로 한 주 한 주 빼곡히 적은 하루">
+            <img src="preview/page-110.jpg" alt="책 110쪽 — 2008년 어머님의 일기장 펼침면. 다이어리 한 주 한 주에 반찬 사진과 손글씨가 빼곡한 실제 일기장 사진" width="1005" height="1409" loading="lazy" decoding="async">
+            <span class="pv-zoom"><span aria-hidden="true">🔍</span> 크게 보기</span>
+          </button>
+          <figcaption><span class="pv-no">110쪽</span>2008년 어머님의 일기장, 빼곡한 손글씨</figcaption>
+        </figure>
+
+        <figure class="pv-card">
+          <button class="pv-open" type="button" data-full="preview/page-113.jpg" data-cap="113쪽 · 두 댁의 아기는 자라서 미암 종가의 14대 종부가 되었습니다 — 옛 사진과 지금의 어머님">
+            <img src="preview/page-113.jpg" alt="책 113쪽 — 두 댁의 아기는 자라서 미암 종가의 14대 종부가 되었습니다. 흑백 돌 사진과 결혼식 사진, 분홍 한복을 입은 지금의 어머님, 일기장과 미암 종택 사진" width="1005" height="1409" loading="lazy" decoding="async">
+            <span class="pv-zoom"><span aria-hidden="true">🔍</span> 크게 보기</span>
+          </button>
+          <figcaption><span class="pv-no">113쪽</span>옛 사진 속 아기가 14대 종부가 되기까지</figcaption>
         </figure>
       </div>
 
