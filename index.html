@@ -182,7 +182,7 @@
   }
 
   /* CTA */
-  .cta-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;align-items:stretch}
+  .cta-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-items:stretch}
   .btn{
     position:relative;
     display:inline-flex;flex-direction:column;align-items:center;justify-content:center;
@@ -260,6 +260,31 @@
     background:#fff;color:var(--ink);border-color:rgba(176,106,59,.55);
     transform:translateY(-2px);
     box-shadow:0 14px 24px -16px rgba(34,31,29,.4);
+  }
+  /* 종이책 준비 중 안내 — 링크 없는 작은 띠(부크크 A5 판매 종료, 교보문고 신국판 준비) */
+  .paper-soon{
+    display:flex;align-items:flex-start;gap:9px;
+    margin:12px 0 0;padding:11px 15px;
+    border:1px dashed rgba(34,31,29,.28);
+    border-radius:5px;
+    background:rgba(255,255,255,.58);
+    font-size:15.5px;line-height:1.6;color:var(--ink);
+    word-break:keep-all;
+  }
+  .paper-soon .ico{font-size:17px;line-height:1.45;flex:0 0 auto}
+  .paper-soon .tx{display:block;min-width:0}
+  .paper-soon .main{display:block;font-family:var(--serif);letter-spacing:.01em}
+  .paper-soon .main b{font-weight:700}
+  .paper-soon .chip{
+    display:inline-block;margin-left:6px;padding:1px 8px;
+    border:1px solid rgba(176,106,59,.55);border-radius:999px;
+    font-family:var(--body);font-size:14px;font-weight:700;letter-spacing:.04em;
+    color:var(--ochre-deep);background:rgba(255,250,244,.9);
+    vertical-align:1px;white-space:nowrap;
+  }
+  .paper-soon .sub2{
+    display:block;margin-top:3px;
+    font-family:var(--body);font-size:14.5px;line-height:1.6;color:var(--ink-soft);
   }
   .cta-note{
     font-size:15.5px;line-height:1.8;color:var(--ink-soft);
@@ -599,6 +624,10 @@
     padding-bottom:1px;
   }
   .info-row dd a:hover{border-bottom-color:var(--ochre-deep)}
+  .info-row dd .hint{
+    display:block;font-family:var(--body);font-size:15px;line-height:1.6;
+    color:var(--ink-soft);margin-top:2px;
+  }
 
   .price-band{
     display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;
@@ -615,6 +644,9 @@
     display:block;font-family:var(--body);font-weight:400;
     font-size:14px;letter-spacing:.01em;color:var(--ochre-deep);margin-top:6px;
   }
+  /* 종이책 준비 중 칸 — 금액 대신 안내 문구 */
+  .price .v.is-soon{font-size:19px;line-height:1.45;color:var(--ink-soft)}
+  .price .v.is-soon .sub{color:var(--ink-soft)}
   .price.pick{border-color:rgba(196,161,90,.75);background:linear-gradient(180deg,#FDF7EC 0%, #FBF1E3 100%)}
 
   /* ---------- library wish-book ---------- */
@@ -758,11 +790,12 @@
     .hero h1{order:2;margin:0 0 18px}
     .hero .book-stage{order:3;padding:0;margin:2px auto 24px}
     .hero .cta-guide{order:4;margin:0 0 12px}
-    .hero .cta-row{order:5;max-width:560px;grid-template-columns:1fr 1fr}
-    .hero .hero-sub{order:6;margin:24px 0 0}
-    .hero .rule-short{order:7;margin:20px 0}
-    .hero .hero-desc{order:8;margin:0}
-    .hero .cta-note{order:9;margin:20px 0 0}
+    .hero .cta-row{order:5;max-width:560px;grid-template-columns:repeat(3,minmax(0,1fr))}
+    .hero .paper-soon{order:6;margin:12px auto 0;max-width:560px;width:100%}
+    .hero .hero-sub{order:7;margin:24px 0 0}
+    .hero .rule-short{order:8;margin:20px 0}
+    .hero .hero-desc{order:9;margin:0}
+    .hero .cta-note{order:10;margin:20px 0 0}
     .hero .cta-guide{margin-left:auto;margin-right:auto;width:fit-content;max-width:560px}
     .pv-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
     .hero .hero-desc{max-width:none}
@@ -808,13 +841,17 @@
       font-size:14.5px;padding:6px 10px;gap:6px;border-radius:12px;
     }
     .hero .cta-guide .hand{font-size:14px}
-    .hero .cta-row{grid-template-columns:1fr 1fr;gap:8px}
-    .btn{width:100%;min-width:0;padding:8px 5px 7px;font-size:16px}
-    .btn .btn-label{gap:5px;line-height:1.15}
+    .hero .cta-row{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+    .btn{width:100%;min-width:0;padding:8px 4px 7px;font-size:16px}
+    .btn .btn-label{gap:4px;line-height:1.15}
     .btn .ico{font-size:16px}
-    .btn .badge{font-size:14px;margin-top:3px;letter-spacing:.005em;line-height:1.35}
-    .btn .go{font-size:14px;margin-top:5px;padding:1px 8px 2px;gap:4px;line-height:1.5}
+    .btn .badge{font-size:14px;margin-top:3px;letter-spacing:0;line-height:1.35}
+    .btn .badge .eb{display:none}
+    .btn .go{font-size:14px;margin-top:5px;padding:1px 6px 2px;gap:3px;line-height:1.5}
     .btn .go .arw{font-size:14px}
+    .hero .paper-soon{margin-top:10px;padding:9px 12px;font-size:15px;gap:7px}
+    .hero .paper-soon .sub2{font-size:14px;line-height:1.5}
+    .hero .paper-soon .chip{font-size:14px;padding:1px 7px;margin-left:5px}
     .hero .hero-desc{margin-bottom:0}
     .hero .cta-note{font-size:15.5px;line-height:1.75}
     .cta-note .lib-jump{font-size:15px;padding:10px 16px}
@@ -914,18 +951,18 @@
     },
     {
       "@type": "Book",
-      "isbn": "979-11-12-39212-1",
-      "publisher": { "@type": "Organization", "name": "부크크" },
-      "bookFormat": "https://schema.org/Paperback",
+      "isbn": "979-11-444-5521-4",
+      "publisher": { "@type": "Organization", "name": "유페이퍼" },
+      "bookFormat": "https://schema.org/EBook",
       "inLanguage": "ko",
-      "numberOfPages": 118,
+      "numberOfPages": 119,
       "datePublished": "2026-12-15",
       "offers": {
         "@type": "Offer",
-        "price": "17000",
+        "price": "6900",
         "priceCurrency": "KRW",
         "availability": "https://schema.org/InStock",
-        "url": "https://bookk.co.kr/bookStore/6b12c5077c379a705930d3ea"
+        "url": "https://kie2002.upaper.kr/content/1232689"
       }
     }
   ]
@@ -945,7 +982,7 @@
       <a href="#author">지은이</a>
       <a href="#info">도서 정보</a>
     </nav>
-    <a class="head-cta" href="#info">구매 안내</a>
+    <a class="head-cta" href="#info">전자책 구매</a>
   </div>
 </header>
 
@@ -971,38 +1008,42 @@
             한 권의 책이 되었습니다.
           </p>
 
-          <p class="cta-guide">원하시는 서점을 눌러 <b>바로 사러 가기</b> <span class="hand" aria-hidden="true">👇</span></p>
+          <p class="cta-guide">전자책 세 서점에서 <b>바로 사러 가기</b> <span class="hand" aria-hidden="true">👇</span></p>
 
           <div class="cta-row">
-            <!-- ▶ 종이책 링크: 부크크 판매 페이지 (2026-12-08 입점·판매 개시 확인) -->
-            <a class="btn btn-paper" href="https://bookk.co.kr/bookStore/6b12c5077c379a705930d3ea" target="_blank" rel="noopener">
-              <span class="btn-label"><span class="ico" aria-hidden="true">📖</span>부크크</span>
-              <span class="badge">종이책 17,000원</span>
-              <span class="go">사러 가기 <span class="arw" aria-hidden="true">→</span></span>
-            </a>
-            <!-- ▶ 교보문고 전자책 (2026-12-10 확인, 정가 6,900원 · 교보 쿠폰 적용 시 6,210원) -->
+            <!-- ▶ 교보문고 eBook (정가 6,900원 · 교보 쿠폰 적용 시 6,210원) -->
             <a class="btn btn-kyobo" href="https://ebook-product.kyobobook.co.kr/dig/epd/ebook/E000013945897" target="_blank" rel="noopener">
               <span class="btn-label"><span class="ico" aria-hidden="true">📱</span>교보문고</span>
-              <span class="badge">전자책 6,210원</span>
+              <span class="badge"><span class="eb">전자책 </span>6,900원</span>
               <span class="go">사러 가기 <span class="arw" aria-hidden="true">→</span></span>
             </a>
-            <!-- ▶ 예스24 전자책 (2026-12-10 판매 개시 확인, 정가 6,900원 · 쿠폰혜택가 6,210원) -->
+            <!-- ▶ 예스24 eBook (정가 6,900원 · 쿠폰혜택가 6,210원) -->
             <a class="btn btn-yes24" href="https://www.yes24.com/product/goods/204010501" target="_blank" rel="noopener">
               <span class="btn-label"><span class="ico" aria-hidden="true">📱</span>예스24</span>
-              <span class="badge">전자책 6,210원</span>
+              <span class="badge"><span class="eb">전자책 </span>6,900원</span>
               <span class="go">사러 가기 <span class="arw" aria-hidden="true">→</span></span>
             </a>
-            <!-- ▶ 유페이퍼 전자책 (2026-12-05 확인, 공개 접속 가능) -->
+            <!-- ▶ 유페이퍼 eBook (정가 6,900원) -->
             <a class="btn btn-ebook" href="https://kie2002.upaper.kr/content/1232689" target="_blank" rel="noopener">
               <span class="btn-label"><span class="ico" aria-hidden="true">📄</span>유페이퍼</span>
-              <span class="badge">전자책 6,900원</span>
+              <span class="badge"><span class="eb">전자책 </span>6,900원</span>
               <span class="go">사러 가기 <span class="arw" aria-hidden="true">→</span></span>
             </a>
           </div>
+
+          <!-- 종이책: 부크크 A5 판매를 내리고 교보문고 신국판으로 새로 준비 중 (누를 수 없는 안내) -->
+          <div class="paper-soon" role="note">
+            <span class="ico" aria-hidden="true">📖</span>
+            <span class="tx">
+              <span class="main"><b>종이책(신국판)</b> · 교보문고 <span class="chip">준비 중</span></span>
+              <span class="sub2">A5보다 큰 신국판으로 새로 만들고 있어요</span>
+            </span>
+          </div>
+
           <p class="cta-note">
-            <span class="mark"></span>종이책은 부크크 17,000원 · 전자책은 세 곳 모두 6,900원<br>
-            교보문고·예스24는 쿠폰을 받으면 6,210원입니다.<br>
-            교보문고·예스24·부크크는 카카오·네이버 간편 로그인으로 바로 구매하실 수 있습니다. (유페이퍼는 자체 회원가입 필요)
+            <span class="mark"></span>전자책은 세 곳 모두 6,900원 · 교보문고·예스24는 쿠폰을 받으면 6,210원<br>
+            교보문고·예스24는 카카오·네이버 간편 로그인으로 바로 구매하실 수 있습니다. (유페이퍼는 자체 회원가입 필요)<br>
+            종이책은 교보문고 신국판으로 새롭게 준비 중입니다. 지금은 전자책으로 보실 수 있습니다.
           </p>
           <p class="cta-note" style="margin-top:10px">
             <span class="mark"></span>도서관 희망도서로 신청하실 때는 아래 도서 정보를 그대로 옮겨 적으시면 됩니다.<br>
@@ -1262,7 +1303,7 @@
     <div class="wrap">
       <div class="foot-head">
         <h2>도서 정보</h2>
-        <span class="isbn">전자책 979-11-444-5521-4 · 종이책 979-11-12-39212-1</span>
+        <span class="isbn">전자책 979-11-444-5521-4 · 종이책은 신국판으로 준비 중</span>
       </div>
 
       <div class="info-grid">
@@ -1270,23 +1311,23 @@
           <div class="info-row"><dt>제목</dt><dd>440년, 두 개의 추석</dd></div>
           <div class="info-row"><dt>부제</dt><dd>붓도령과 딸깍이의 440년 시간여행 · 미암일기와 14대 종부의 일기</dd></div>
           <div class="info-row"><dt>지은이</dt><dd>기영희</dd></div>
-          <div class="info-row"><dt>ISBN</dt><dd>전자책 979-11-444-5521-4<br>종이책 979-11-12-39212-1</dd></div>
+          <div class="info-row"><dt>ISBN</dt><dd>전자책 979-11-444-5521-4<br>종이책은 신국판 출간 때 새 ISBN 발급</dd></div>
           <div class="info-row"><dt>분류</dt><dd>인문·사회 &gt; 역사·문화</dd></div>
-          <div class="info-row"><dt>쪽수</dt><dd>119쪽 (전자책) · 118쪽 (종이책)</dd></div>
+          <div class="info-row"><dt>쪽수</dt><dd>119쪽 (전자책) · 종이책은 신국판으로 준비 중</dd></div>
         </dl>
         <dl style="margin:0">
           <div class="info-row"><dt>출간일</dt><dd>2026년 12월 15일</dd></div>
           <div class="info-row"><dt>전자책</dt><dd><a href="https://ebook-product.kyobobook.co.kr/dig/epd/ebook/E000013945897" target="_blank" rel="noopener">교보문고 <span class="soon">판매 중</span></a><br><a href="https://www.yes24.com/product/goods/204010501" target="_blank" rel="noopener">예스24 <span class="soon">판매 중</span></a><br><a href="https://kie2002.upaper.kr/content/1232689" target="_blank" rel="noopener">유페이퍼 <span class="soon">판매 중</span></a></dd></div>
-          <div class="info-row"><dt>종이책</dt><dd><a href="https://bookk.co.kr/bookStore/6b12c5077c379a705930d3ea" target="_blank" rel="noopener">부크크 <span class="soon">판매 중</span></a></dd></div>
-          <div class="info-row"><dt>판형</dt><dd>A5 (148 × 210mm) · 종이책</dd></div>
+          <div class="info-row"><dt>종이책</dt><dd>교보문고 신국판 <span class="soon">준비 중</span><span class="hint">지금은 전자책으로 구매하실 수 있습니다.</span></dd></div>
+          <div class="info-row"><dt>판형</dt><dd>신국판 (152 × 225mm) · 종이책 준비 중</dd></div>
           <div class="info-row"><dt>대상</dt><dd>청소년부터 어른까지, 가족과 함께</dd></div>
         </dl>
       </div>
 
       <div class="price-band">
         <div class="price">
-          <span class="k">부크크 종이책</span>
-          <span class="v">17,000<span class="won">원</span></span>
+          <span class="k">종이책 · 신국판</span>
+          <span class="v is-soon">교보문고 준비 중<span class="sub">A5보다 큰 신국판으로 새로 만듭니다</span></span>
         </div>
         <div class="price pick">
           <span class="k">교보문고 전자책</span>
@@ -1312,15 +1353,15 @@
         <dl class="lib-list" style="margin:0">
           <div class="info-row"><dt>도서명</dt><dd>440년, 두 개의 추석</dd></div>
           <div class="info-row"><dt>지은이</dt><dd>기영희</dd></div>
-          <div class="info-row"><dt>출판·유통</dt><dd>전자책 교보문고·예스24·유페이퍼 · 종이책 부크크</dd></div>
+          <div class="info-row"><dt>출판·유통</dt><dd>전자책 교보문고·예스24·유페이퍼 · 종이책 교보문고 신국판(준비 중)</dd></div>
           <div class="info-row"><dt>전자책 ISBN</dt><dd>979-11-444-5521-4</dd></div>
-          <div class="info-row"><dt>종이책 ISBN</dt><dd>979-11-12-39212-1</dd></div>
-          <div class="info-row"><dt>정가</dt><dd>6,900원 (전자책) · 17,000원 (종이책)</dd></div>
+          <div class="info-row"><dt>종이책 ISBN</dt><dd>신국판 출간 때 새 ISBN 발급 예정</dd></div>
+          <div class="info-row"><dt>정가</dt><dd>6,900원 (전자책) · 종이책은 출간 때 안내</dd></div>
           <div class="info-row"><dt>분류</dt><dd>인문·사회 &gt; 역사·문화</dd></div>
         </dl>
         <p class="lib-note">
           도서관에 따라 전자책은 희망도서 신청 대상이 아닐 수 있습니다.
-          신청하실 때 종이책 ISBN까지 함께 적어 주시면 서점에서 더 정확히 찾습니다.
+          종이책(신국판)이 교보문고에서 나오면 새 ISBN과 함께 이 자리에서 다시 안내드리겠습니다.
         </p>
       </div>
 
